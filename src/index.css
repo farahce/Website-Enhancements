@@ -1,0 +1,185 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-gfa-bg font-sans text-gfa-text antialiased;
+    background-image:
+      radial-gradient(circle at top left, rgba(15, 118, 110, 0.07), transparent 28%),
+      radial-gradient(circle at 92% 8%, rgba(29, 78, 216, 0.07), transparent 18%),
+      linear-gradient(180deg, #f7f6f2 0%, #fbfbf8 42%, #f4f6f9 100%);
+  }
+
+  ::selection {
+    background: rgba(29, 78, 216, 0.14);
+    color: #102132;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+
+  a {
+    @apply transition-colors duration-300;
+  }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 #f1f5f9;
+}
+
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #edf2f7;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0f766e, #1d4ed8);
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #1d4ed8;
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-heading bg-clip-text text-transparent;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-gfa-line bg-white px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-gfa-accent;
+  }
+
+  .glass-card {
+    @apply rounded-[30px] border border-gfa-line bg-white;
+    box-shadow:
+      0 8px 24px rgba(16, 33, 50, 0.04),
+      0 30px 80px rgba(16, 33, 50, 0.06);
+  }
+
+  .panel-border {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .panel-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      135deg,
+      rgba(15, 118, 110, 0.15),
+      rgba(255, 255, 255, 0.7),
+      rgba(29, 78, 216, 0.12)
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .section-grid-bg {
+    background-image:
+      radial-gradient(rgba(16, 33, 50, 0.06) 1px, transparent 1px),
+      linear-gradient(rgba(16, 33, 50, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(16, 33, 50, 0.02) 1px, transparent 1px);
+    background-size: 24px 24px, 48px 48px, 48px 48px;
+  }
+
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(15, 118, 110, 0.18),
+      rgba(29, 78, 216, 0.22),
+      rgba(201, 132, 43, 0.18),
+      transparent
+    );
+  }
+
+  .noise-overlay {
+    position: absolute;
+    inset: 0;
+    opacity: 0.035;
+    background-image:
+      linear-gradient(0deg, transparent 24%, rgba(16, 33, 50, 0.08) 25%, transparent 26%),
+      linear-gradient(90deg, transparent 24%, rgba(16, 33, 50, 0.08) 25%, transparent 26%);
+    background-size: 5px 5px;
+    pointer-events: none;
+  }
+
+  .soft-surface {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(238, 243, 248, 0.9));
+  }
+
+  .image-overlay {
+    background:
+      linear-gradient(180deg, rgba(16, 33, 50, 0.04), rgba(16, 33, 50, 0.18));
+  }
+
+  .map-dot {
+    @apply absolute h-3.5 w-3.5 rounded-full bg-gfa-gold;
+    box-shadow:
+      0 0 0 0 rgba(201, 132, 43, 0.45),
+      0 0 18px rgba(201, 132, 43, 0.4);
+    animation: pulse-dot 2.8s infinite;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 35s linear infinite;
+}
+
+.marquee-pause:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes pulse-dot {
+  0% {
+    transform: scale(1);
+    box-shadow:
+      0 0 0 0 rgba(201, 132, 43, 0.45),
+      0 0 18px rgba(201, 132, 43, 0.4);
+  }
+  70% {
+    transform: scale(1.05);
+    box-shadow:
+      0 0 0 14px rgba(201, 132, 43, 0),
+      0 0 26px rgba(201, 132, 43, 0.14);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 0 0 0 rgba(201, 132, 43, 0),
+      0 0 18px rgba(201, 132, 43, 0.14);
+  }
+}
