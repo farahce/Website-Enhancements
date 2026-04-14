@@ -11,10 +11,11 @@
 
   body {
     @apply bg-gfa-bg font-sans text-gfa-text antialiased;
+    background-color: #f7f6f2;
     background-image:
-      radial-gradient(circle at top left, rgba(15, 118, 110, 0.07), transparent 28%),
-      radial-gradient(circle at 92% 8%, rgba(29, 78, 216, 0.07), transparent 18%),
-      linear-gradient(180deg, #f7f6f2 0%, #fbfbf8 42%, #f4f6f9 100%);
+      repeating-linear-gradient(to right, rgba(148, 163, 184, 0.22) 0 1px, transparent 1px 160px),
+      repeating-linear-gradient(to bottom, rgba(148, 163, 184, 0.2) 0 1px, transparent 1px 160px),
+      radial-gradient(circle at 50% 50%, rgba(247, 246, 242, 0.98), #f7f6f2);
   }
 
   ::selection {
@@ -91,6 +92,7 @@
       rgba(29, 78, 216, 0.12)
     );
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
