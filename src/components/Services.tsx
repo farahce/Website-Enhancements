@@ -13,30 +13,35 @@ const SERVICES = [
     description:
       "Roadmaps, automation opportunities, and practical AI solutions designed to improve how organizations make decisions and deliver value.",
     icon: FaBrain,
+    tags: ["Strategy", "LLMs", "Automation"],
   },
   {
     title: "Digital Transformation",
     description:
       "Modernization programs covering workflows, cloud readiness, operational redesign, and the shift toward a more digital business model.",
     icon: FaCloud,
+    tags: ["Cloud", "Workflows", "Change"],
   },
   {
     title: "Software Development",
     description:
       "Modern web, enterprise, and custom software delivery with a polished business-facing experience and strong engineering discipline.",
     icon: FaCode,
+    tags: ["Web", "Mobile", "APIs"],
   },
   {
     title: "Cybersecurity",
     description:
       "Risk reduction, secure architecture, and digital resilience services that protect systems while supporting confident growth.",
     icon: FaShield,
+    tags: ["Audits", "SOC-ready", "Resilience"],
   },
   {
     title: "Data Analytics",
     description:
       "Dashboards, business intelligence, and predictive insight that turn scattered data into clearer decisions and stronger performance.",
     icon: FaChartLine,
+    tags: ["BI", "Dashboards", "Forecasting"],
   },
 ] as const;
 
@@ -69,15 +74,27 @@ export function Services() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-60px" }}
                     transition={{ delay: index * 0.05 }}
-                    className="glass-card panel-border p-6"
+                    className="group glass-card panel-border hover-lift p-6"
                   >
-                    <div className="flex items-start gap-4">
-                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[20px] bg-gfa-panel text-gfa-accent">
+                    <div className="flex items-start gap-5">
+                      <span className="icon-ring h-14 w-14 shrink-0 text-gfa-accent">
                         <Icon className="h-6 w-6" />
-                      </div>
-                      <div>
-                        <h3 className="text-2xl text-gfa-text">{service.title}</h3>
+                      </span>
+                      <div className="flex-1">
+                        <div className="flex items-start justify-between gap-3">
+                          <h3 className="text-2xl text-gfa-text">{service.title}</h3>
+                          <span className="reveal-arrow inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gfa-panel text-gfa-text opacity-60 group-hover:opacity-100">
+                            →
+                          </span>
+                        </div>
                         <p className="mt-3 leading-7 text-gfa-muted">{service.description}</p>
+                        <div className="mt-4 flex flex-wrap gap-2">
+                          {service.tags.map((tag) => (
+                            <span key={tag} className="chip">
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </motion.article>

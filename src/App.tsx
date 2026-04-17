@@ -6,12 +6,14 @@ import { Hero } from "./components/Hero";
 import { Story } from "./components/Story";
 import { Vision } from "./components/Vision";
 import { Services } from "./components/Services";
+import { Process } from "./components/Process";
 import { Partners } from "./components/Partners";
-import { Team } from "./components/Team";
+import { Testimonials } from "./components/Testimonials";
 import { Branches } from "./components/Branches";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { BackToTop } from "./components/BackToTop";
+import { TechTraces } from "./components/TechTraces";
 
 function SectionDivider() {
   return (
@@ -175,34 +177,41 @@ export default function App() {
           <Element name="home" id="home" className="block">
             <Hero />
           </Element>
-          <SectionDivider />
-          <Element name="story" id="story" className="block">
-            <Story />
-          </Element>
-          <SectionDivider />
-          <Element name="vision" id="vision" className="block">
-            <Vision />
-          </Element>
-          <SectionDivider />
-          <Element name="services" id="services" className="block">
-            <Services />
-          </Element>
-          <SectionDivider />
-          <Element name="partners" id="partners" className="block">
-            <Partners />
-          </Element>
-          <SectionDivider />
-          <Element name="team" id="team" className="block">
-            <Team />
-          </Element>
-          <SectionDivider />
-          <Element name="branches" id="branches" className="block">
-            <Branches />
-          </Element>
-          <SectionDivider />
-          <Element name="contact" id="contact" className="block">
-            <Contact />
-          </Element>
+          <div className="relative">
+            <TechTraces />
+            <SectionDivider />
+            <Element name="story" id="story" className="block">
+              <Story />
+            </Element>
+            <SectionDivider />
+            <Element name="vision" id="vision" className="block">
+              <Vision />
+            </Element>
+            <SectionDivider />
+            <Element name="services" id="services" className="block">
+              <Services />
+            </Element>
+            <SectionDivider />
+            <Element name="process" id="process" className="block">
+              <Process />
+            </Element>
+            <SectionDivider />
+            <Element name="partners" id="partners" className="block">
+              <Partners />
+            </Element>
+            <SectionDivider />
+            <Element name="testimonials" id="testimonials" className="block">
+              <Testimonials />
+            </Element>
+            <SectionDivider />
+            <Element name="branches" id="branches" className="block">
+              <Branches />
+            </Element>
+            <SectionDivider />
+            <Element name="contact" id="contact" className="block">
+              <Contact />
+            </Element>
+          </div>
         </main>
         <Footer />
         <BackToTop />

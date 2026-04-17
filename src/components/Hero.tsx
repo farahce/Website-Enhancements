@@ -105,6 +105,10 @@ export function Hero() {
   return (
     <section ref={sectionRef} className="relative h-[160vh]">
       <div ref={stickyRef} className="sticky top-0 h-screen overflow-hidden">
+        <div className="hero-bg" aria-hidden="true">
+          <div className="hero-aurora" />
+        </div>
+        <div className="hero-frame" aria-hidden="true" />
         <video
           ref={videoRef}
           autoPlay
@@ -242,6 +246,33 @@ export function Hero() {
                 </div>
               );
             })}
+          </div>
+        </div>
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-8 z-30 flex flex-col items-center gap-3 transition-opacity duration-300"
+          style={{ opacity: Math.max(0, 1 - zoomProgress * 2.4) }}
+        >
+          <div className="scroll-cue" aria-hidden="true" />
+          <span className="text-[0.62rem] font-semibold uppercase tracking-[0.32em] text-[#102132]/60">
+            Scroll to explore
+          </span>
+        </div>
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-24 z-20 hidden justify-center px-4 transition-opacity duration-300 md:flex"
+          style={{ opacity: Math.max(0, 1 - zoomProgress * 1.6) }}
+        >
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 rounded-full border border-white/40 bg-white/55 px-5 py-2 text-[0.66rem] font-semibold uppercase tracking-[0.26em] text-[#102132]/75 shadow-[0_18px_40px_rgba(16,33,50,0.06)] backdrop-blur-md">
+            <span>Trusted across</span>
+            <span className="h-1 w-1 rounded-full bg-[#102132]/30" aria-hidden="true" />
+            <span>UAE</span>
+            <span className="h-1 w-1 rounded-full bg-[#102132]/30" aria-hidden="true" />
+            <span>KSA</span>
+            <span className="h-1 w-1 rounded-full bg-[#102132]/30" aria-hidden="true" />
+            <span>Palestine</span>
+            <span className="h-1 w-1 rounded-full bg-[#102132]/30" aria-hidden="true" />
+            <span>Jordan</span>
+            <span className="h-1 w-1 rounded-full bg-[#102132]/30" aria-hidden="true" />
+            <span>India</span>
           </div>
         </div>
         <div className="pointer-events-none absolute inset-0 hidden md:block">

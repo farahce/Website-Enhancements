@@ -9,7 +9,6 @@ const NAV = [
   { label: "Vision", to: "vision" },
   { label: "Services", to: "services" },
   { label: "Partners", to: "partners" },
-  { label: "Team", to: "team" },
   { label: "Locations", to: "branches" },
   { label: "Contact", to: "contact" },
 ] as const;
@@ -18,9 +17,15 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [logoOk, setLogoOk] = useState(true);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 18);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docHeight > 0 ? window.scrollY / docHeight : 0;
+      setProgress(Math.max(0, Math.min(1, ratio)));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -104,9 +109,12 @@ export function Navbar() {
               smooth
               offset={-88}
               duration={600}
-              className="hidden rounded-full bg-gfa-text px-5 py-3 text-sm font-bold text-white lg:inline-flex"
+              className="group hidden items-center gap-2 rounded-full bg-gfa-text px-5 py-3 text-sm font-bold text-white shadow-[0_10px_24px_rgba(16,33,50,0.18)] transition hover:shadow-[0_14px_30px_rgba(29,78,216,0.28)] lg:inline-flex"
             >
-              Let&apos;s talk
+              <span>Let&apos;s talk</span>
+              <span className="reveal-arrow inline-flex h-5 w-5 items-center justify-center rounded-full bg-white/15 text-[10px]">
+                →
+              </span>
             </Link>
 
             <button
@@ -118,6 +126,12 @@ export function Navbar() {
               {mobileOpen ? <HiX className="h-6 w-6" /> : <HiMenuAlt3 className="h-6 w-6" />}
             </button>
           </nav>
+          <div className="mx-3 -mt-px h-[2px] overflow-hidden rounded-full bg-transparent sm:mx-5">
+            <div
+              className="progress-bar h-full origin-left rounded-full transition-[transform] duration-150 ease-out"
+              style={{ transform: `scaleX(${progress})` }}
+            />
+          </div>
         </div>
       </motion.header>
 

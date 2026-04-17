@@ -32,12 +32,14 @@ function Counter({ value, suffix, label }: { value: number; suffix: string; labe
   }, [inView, value]);
 
   return (
-    <div ref={ref} className="glass-card panel-border p-7 text-center">
-      <p className="text-4xl font-bold text-gfa-text">
+    <div ref={ref} className="glass-card panel-border hover-lift p-8 text-center">
+      <p className="stat-number text-6xl sm:text-7xl">
         {display}
         {suffix}
       </p>
-      <p className="mt-2 text-sm uppercase tracking-[0.24em] text-gfa-muted">{label}</p>
+      <p className="mt-4 text-xs font-semibold uppercase tracking-[0.28em] text-gfa-muted">
+        {label}
+      </p>
     </div>
   );
 }
@@ -59,12 +61,12 @@ export function Partners() {
           </p>
         </div>
 
-        <div className="marquee-pause mt-12 overflow-hidden rounded-[30px] border border-gfa-line bg-white py-6 shadow-glow-sm">
-          <div className="flex w-max animate-marquee gap-6 px-6">
+        <div className="marquee-pause marquee-fade mt-12 overflow-hidden rounded-[30px] border border-gfa-line bg-white py-7 shadow-glow-sm">
+          <div className="flex w-max animate-marquee items-center gap-4 px-6">
             {row.map((name, index) => (
               <div
                 key={`${name}-${index}`}
-                className="flex h-16 min-w-[150px] items-center justify-center rounded-[22px] bg-gfa-panel px-6 font-display text-lg font-bold text-gfa-text"
+                className="group flex h-16 min-w-[170px] items-center justify-center rounded-[22px] border border-transparent bg-gfa-panel px-6 font-display text-lg font-bold text-gfa-text transition hover:border-gfa-line hover:bg-white hover:text-gfa-accent"
               >
                 {name}
               </div>
